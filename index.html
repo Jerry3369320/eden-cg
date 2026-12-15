@@ -125,6 +125,7 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.3px}
 .batch .bhead{flex:1;min-width:190px}
 .batch .bname{font-weight:700;font-size:14.5px}
 .batch .bunits{font-size:12.5px;color:var(--mut)}
+.grp{margin:14px 0 7px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.5px;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid #e8ebee}
 .batch .bnote{font-size:12px;color:#9aa6b2;margin-top:3px}
 .batch .bmeta{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
 .batch .bit{font-size:12.5px}
@@ -253,8 +254,8 @@ const DATA = {
   meta: { cny:"2027-02-05", stop:"2027-01-25", resume:"2027-02-18", leadDays:75,
           lastOrderShip:"2026-11-11" },
   batches: [
-    { id:6, name:"F202 · Model room", pct:0, prio:true, shipped:true, order:"2026-11-05", ship:"2026-12-03",
-      note:"Shipped Dec 3" },
+    { id:6, name:"F202 · Model room", pct:0, prio:true, shipped:true, order:"2026-11-05", ship:"2026-12-03", departed:"2026-12-10",
+      note:"Shipped — stuffed Dec 3, departed Dec 10" },
     { id:1, name:"E", pct:10, order:"2026-11-02", ship:"2027-01-05",
       note:"Ordered Nov 2 — in production · expected ship Jan 5" },
     { id:2, name:"C, D & F", pct:30, order:"2026-11-25", ship:"2027-01-25", target:true,
@@ -455,27 +456,37 @@ function render(){
   }).join("");
   const tl = $("#designTimeline"); tl.scrollTop = tl.scrollHeight;
 
-  // 下单批次（预计，确图即下单）
-  $("#orderList").innerHTML = DATA.batches.map(b=>{
+  // 下单批次（预计，确图即下单）——已发货单独分组，显示装船/离港
+  const card = b => {
     const us = DATA.units.filter(x=>x.batch===b.id);
-    const orderTxt = b.order ? fullDate(b.order) : "TBD";
-    const shipTxt = b.ship ? fullDate(b.ship) : "TBD";
-    const tag = b.shipped ? `<span class="tag tg-ok">Shipped · Dec 3</span>`
-      : b.prio ? `<span class="tag tg-warn">Priority · best effort</span>`
-      : b.target ? `<span class="tag tg-warn">Target · best effort</span>`
-      : !b.ship ? `<span class="tag tg-est">TBD</span>`
-      : b.ship<=DATA.meta.stop ? `<span class="tag tg-ok">Before CNY</span>`
-      : `<span class="tag tg-info">After CNY</span>`;
     const unitsTxt = b.prio ? "F-2F · model room" : us.map(x=>x.b+"-"+x.f).join(" · ");
+    let meta;
+    if(b.shipped){
+      meta = `<div class="bit"><span>Stuffed (loaded)</span><b class="mono">${fullDate(b.ship)}</b></div>
+        <div class="bit"><span>Departure</span><b class="mono">${fullDate(b.departed)}</b></div>
+        <span class="tag tg-ok">Shipped</span>`;
+    } else {
+      const orderTxt = b.order ? fullDate(b.order) : "TBD";
+      const shipTxt = b.ship ? fullDate(b.ship) : "TBD";
+      const tag = b.prio ? `<span class="tag tg-warn">Priority · best effort</span>`
+        : b.target ? `<span class="tag tg-warn">Target · best effort</span>`
+        : !b.ship ? `<span class="tag tg-est">TBD</span>`
+        : b.ship<=DATA.meta.stop ? `<span class="tag tg-ok">Before CNY</span>`
+        : `<span class="tag tg-info">After CNY</span>`;
+      meta = `<div class="bit"><span>Order (est.)</span><b class="mono">${orderTxt}</b></div>
+        <div class="bit"><span>Ship ETA</span><b class="mono">${shipTxt}</b></div>${tag}`;
+    }
     return `<div class="batch">
       <div class="bhead"><div class="bname">${b.name}${b.pct?` · ${b.pct}%`:""}</div>
         <div class="bunits">${unitsTxt}</div>
         ${b.note?`<div class="bnote">${b.note}</div>`:""}</div>
-      <div class="bmeta">
-        <div class="bit"><span>Order (est.)</span><b class="mono">${orderTxt}</b></div>
-        <div class="bit"><span>Ship ETA</span><b class="mono">${shipTxt}</b></div>${tag}
-      </div></div>`;
-  }).join("") +
+      <div class="bmeta">${meta}</div></div>`;
+  };
+  const shippedB = DATA.batches.filter(b=>b.shipped);
+  const plannedB = DATA.batches.filter(b=>!b.shipped);
+  $("#orderList").innerHTML =
+    (shippedB.length ? `<div class="grp">Shipped</div>` + shippedB.map(card).join("") : "") +
+    `<div class="grp">Planned</div>` + plannedB.map(card).join("") +
   `<p style="font-size:12.5px;color:var(--mut);margin:12px 4px 0">All order dates are estimates.</p>`;
 
   renderTimeline();

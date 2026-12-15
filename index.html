@@ -44,6 +44,7 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.3px}
 .m-done{background:#e6f6ec;color:#15803d;border-color:#bce5c8}
 .m-part{background:#fff3d8;color:#a16207;border-color:#f0e2a8}
 .m-sched{background:#e8f0fe;color:#1d4ed8;border-color:#c6d8f7}
+.m-sold{background:#f1ecfb;color:#6d4fc4;border-color:#ddd2f2}
 .m-none{background:#fafafa;color:#b0b4b8;border-color:#efeff0}
 .d-signed{background:#e6f6ec;color:#15803d;border-color:#bce5c8}
 .d-client{background:#fef3e2;color:#b45309;border-color:#f5d9ac}
@@ -153,7 +154,7 @@ svg text{font-family:inherit}
     <div class="kpi"><div class="lab">Measurement done</div>
       <div class="val" id="kMeas">—</div><div class="note">of 20 units measured</div></div>
     <div class="kpi"><div class="lab">In design</div>
-      <div class="val" id="kDesign">—</div><div class="note">drawings in progress / review</div></div>
+      <div class="val" id="kDesign">—</div><div class="note">of 20 units with drawings</div></div>
     <div class="kpi"><div class="lab">Orders before CNY</div>
       <div class="val" id="kOrder">—</div><div class="note">placed before the Jan 25 shutdown</div></div>
     <div class="kpi"><div class="lab">Ship before CNY</div>
@@ -172,13 +173,11 @@ svg text{font-family:inherit}
   <div class="tabpanel" id="tab-meas">
     <div class="sec">
       <h2>Measurement</h2>
-      <div class="todobox" id="todoBox"></div>
       <p class="desc">Rows = floors (1F–4F), columns = buildings (C–G). Tap a cell for detail.</p>
       <div id="measGrid"></div>
       <div class="legend">
         <span><i class="dot" style="background:#16a34a"></i>Done</span>
-        <span><i class="dot" style="background:#d97706"></i>Partial</span>
-        <span><i class="dot" style="background:#2563eb"></i>Expected Nov</span>
+        <span><i class="dot" style="background:#8b5cf6"></i>Sold type recorded</span>
         <span><i class="dot" style="background:#b0b4b8"></i>Not started</span>
       </div>
       <div class="detail" id="measDetail"><span class="hint">Tap a cell to see its unit status.</span></div>
@@ -192,9 +191,7 @@ svg text{font-family:inherit}
       <div id="designGrid"></div>
       <div class="legend">
         <span><i class="dot" style="background:#16a34a"></i>Signed</span>
-        <span><i class="dot" style="background:#d97706"></i>Signed w/ comments</span>
         <span><i class="dot" style="background:#2563eb"></i>Drafting</span>
-        <span><i class="dot" style="background:#dc2626"></i>Blocked</span>
         <span><i class="dot" style="background:#b0b4b8"></i>Not started</span>
       </div>
       <div class="detail" id="designDetail"><span class="hint">Tap a cell to see its unit status.</span></div>
@@ -242,7 +239,7 @@ svg text{font-family:inherit}
    design: signed / client / draft / blocked / none
    ============================================================ */
 const DATA = {
-  updated: "2026-11-18",
+  updated: "2026-12-15",
   meta: { cny:"2027-02-05", stop:"2027-01-25", resume:"2027-02-18", leadDays:75,
           lastOrderShip:"2026-11-11" },
   batches: [
@@ -260,26 +257,26 @@ const DATA = {
       note:"Starts after 4F site fit-out — will ship after CNY" }
   ],
   units: [
-    { b:"C", f:"1F", meas:"done",  design:"sc",      batch:3 },
-    { b:"C", f:"2F", meas:"done",  design:"sc",      batch:3 },
-    { b:"C", f:"3F", meas:"sched", design:"none",   batch:4 },
-    { b:"C", f:"4F", meas:"none",  design:"none",   batch:5 },
-    { b:"D", f:"1F", meas:"done",  design:"sc",      batch:2 },
-    { b:"D", f:"2F", meas:"done",  design:"sc",      batch:2 },
-    { b:"D", f:"3F", meas:"sched", design:"none",   batch:4 },
-    { b:"D", f:"4F", meas:"none",  design:"none",   batch:5 },
+    { b:"C", f:"1F", meas:"done",  design:"signed", batch:3 },
+    { b:"C", f:"2F", meas:"done",  design:"signed", batch:3 },
+    { b:"C", f:"3F", meas:"done",  design:"none",   batch:4 },
+    { b:"C", f:"4F", meas:"sold",  design:"none",   batch:5 },
+    { b:"D", f:"1F", meas:"done",  design:"signed", batch:2 },
+    { b:"D", f:"2F", meas:"done",  design:"signed", batch:2 },
+    { b:"D", f:"3F", meas:"done",  design:"none",   batch:4 },
+    { b:"D", f:"4F", meas:"sold",  design:"none",   batch:5 },
     { b:"E", f:"1F", meas:"done",  design:"signed", batch:1 },
     { b:"E", f:"2F", meas:"done",  design:"signed", batch:1 },
-    { b:"E", f:"3F", meas:"sched", design:"none",   batch:4 },
-    { b:"E", f:"4F", meas:"none",  design:"none",   batch:5 },
-    { b:"F", f:"1F", meas:"done",  design:"client",  batch:3 },
-    { b:"F", f:"2F", meas:"done",  design:"client",  batch:3 },
-    { b:"F", f:"3F", meas:"sched", design:"none",   batch:4 },
-    { b:"F", f:"4F", meas:"none",  design:"none",   batch:5 },
-    { b:"G", f:"1F", meas:"sched", design:"none",   batch:4 },
-    { b:"G", f:"2F", meas:"sched", design:"none",   batch:4 },
-    { b:"G", f:"3F", meas:"none",  design:"none",   batch:5 },
-    { b:"G", f:"4F", meas:"none",  design:"none",   batch:5 }
+    { b:"E", f:"3F", meas:"done",  design:"none",   batch:4 },
+    { b:"E", f:"4F", meas:"sold",  design:"none",   batch:5 },
+    { b:"F", f:"1F", meas:"done",  design:"signed", batch:3 },
+    { b:"F", f:"2F", meas:"done",  design:"signed", batch:3 },
+    { b:"F", f:"3F", meas:"done",  design:"none",   batch:4 },
+    { b:"F", f:"4F", meas:"sold",  design:"none",   batch:5 },
+    { b:"G", f:"1F", meas:"done",  design:"none",   batch:4 },
+    { b:"G", f:"2F", meas:"done",  design:"none",   batch:4 },
+    { b:"G", f:"3F", meas:"done",  design:"none",   batch:5 },
+    { b:"G", f:"4F", meas:"sold",  design:"none",   batch:5 }
   ],
   designEvents: [
     { date:"Sep 20", kind:"done",   text:"Building E drawings issued to client" },
@@ -298,7 +295,11 @@ const DATA = {
     { date:"Nov 04", kind:"done",   text:"F202 priority request received (model room)" },
     { date:"Nov 05", kind:"done",   text:"F202 signed confirmation received" },
     { date:"Nov 18", kind:"done",   text:"Building F final drawings issued for signature" },
-    { date:"This week", kind:"est", text:"Buildings C & D final drawings to be issued" },
+    { date:"Nov 25", kind:"done",   text:"Signed drawings returned — Buildings D & F" },
+    { date:"Late Nov", kind:"done", text:"Building C signed off — all C–F 1F–2F drawings confirmed" },
+    { date:"Dec 18", kind:"est",    text:"C–F 3F drawings adjustment" },
+    { date:"Dec 24", kind:"est",    text:"Building G 1F–3F drawings development" },
+    { date:"Dec 30", kind:"est",    text:"4F drawings development — 7 unit types (G ×4, C/E/D ×1)" },
     { date:"Pending", kind:"block", text:"Shipment on hold — 3rd deposit & outstanding payments pending" }
   ],
   blockers: [
@@ -352,6 +353,7 @@ const MEAS = {
   done:{cls:"m-done",label:"Done",full:"Done"},
   part:{cls:"m-part",label:"Partial",full:"Partially done"},
   sched:{cls:"m-sched",label:"Expected Nov",full:"Expected late Nov — awaiting site handover from client"},
+  sold:{cls:"m-sold",label:"Sold type",full:"Site not measurable yet — sold unit types recorded"},
   none:{cls:"m-none",label:"Not started",full:"Not started — no site condition yet"}
 };
 const DESIGN = {
@@ -417,11 +419,6 @@ function render(){
   $("#blockBox").innerHTML = `
     <div class="t1">Payment — 3rd deposit &amp; outstanding payments</div>
     ${DATA.blockers.map(x=>`<div class="item">${x}</div>`).join("")}`;
-
-  // 客户待办（11.20 硬装条件确认）
-  $("#todoBox").innerHTML = `
-    <div class="t1">${DATA.clientTodo.title}</div>
-    ${DATA.clientTodo.lines.map(x=>`<div class="item">${x}</div>`).join("")}`;
 
   // 主线：双方任务
   $("#roadmapBox").innerHTML = `

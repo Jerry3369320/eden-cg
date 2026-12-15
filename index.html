@@ -59,6 +59,10 @@ h1{font-size:22px;margin:0;font-weight:700;letter-spacing:-.3px}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--mut)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.milestones{margin-top:16px;border-left:3px solid #2563eb;padding:6px 0 6px 16px}
+.milestones .t1{font-weight:700;font-size:13px;color:#1d4ed8;margin-bottom:6px}
+.milestones .mi{display:flex;gap:14px;font-size:13px;padding:3px 0;align-items:baseline}
+.milestones .mi b{color:#1d4ed8;white-space:nowrap;min-width:64px}
 .timeline{margin-top:18px;border-left:2px solid #e4e6e8;padding-left:26px;
   max-height:185px;overflow-y:auto;padding-right:10px}
 .ddlbox{margin-top:16px;max-width:560px;border:1.5px solid #f0c4c4;background:#fdf5f5;
@@ -195,6 +199,12 @@ svg text{font-family:inherit}
         <span><i class="dot" style="background:#b0b4b8"></i>Not started</span>
       </div>
       <div class="detail" id="designDetail"><span class="hint">Tap a cell to see its unit status.</span></div>
+      <div class="milestones">
+        <div class="t1">Upcoming drawing milestones</div>
+        <div class="mi"><b>Dec 18</b><span>Buildings C–F 3F — drawing adjustment</span></div>
+        <div class="mi"><b>Dec 24</b><span>Building G 1F–3F — drawings development</span></div>
+        <div class="mi"><b>Dec 30</b><span>All 4F — drawings development (7 unit types: G ×4, C/E/D ×1 each)</span></div>
+      </div>
       <div class="timeline" id="designTimeline"></div>
     </div>
   </div>
@@ -243,22 +253,20 @@ const DATA = {
   meta: { cny:"2027-02-05", stop:"2027-01-25", resume:"2027-02-18", leadDays:75,
           lastOrderShip:"2026-11-11" },
   batches: [
-    { id:6, name:"F202 · Model room", pct:0, prio:true, order:"2026-11-05", ship:"2026-11-30",
-      note:"Expedited model room — production started Nov 5" },
-    { id:1, name:"E", pct:10, order:"2026-11-02", ship:"2027-01-16",
-      note:"Ordered Nov 2 — in production" },
-    { id:2, name:"D", pct:10, order:"2026-11-25", ship:"2027-01-25", target:true,
-      note:"Final drawings this week · order Nov 25 → ship Jan 25 (best effort)" },
-    { id:3, name:"C & F", pct:20, order:"2026-11-25", ship:"2027-01-25", target:true,
-      note:"F final drawings sent Nov 18 · C this week · order Nov 25 → ship Jan 25 (best effort)" },
-    { id:4, name:"C–F 3F + G 1–2F", pct:30, order:"2026-12-15", ship:"2027-03-24",
-      note:"Measurement expected late Nov" },
-    { id:5, name:"4F + G 3–4F", pct:30, order:null, ship:null,
-      note:"Starts after 4F site fit-out — will ship after CNY" }
+    { id:6, name:"F202 · Model room", pct:0, prio:true, shipped:true, order:"2026-11-05", ship:"2026-12-03",
+      note:"Stuffed Dec 3 · vessel departed Dec 10 · arrived Laem Chabang Dec 12" },
+    { id:1, name:"E", pct:10, order:"2026-11-02", ship:"2027-01-05",
+      note:"Ordered Nov 2 — in production · expected ship Jan 5" },
+    { id:2, name:"C, D & F", pct:30, order:"2026-11-25", ship:"2027-01-25", target:true,
+      note:"All 1F–2F drawings signed · order Nov 25 → ship Jan 25 (best effort)" },
+    { id:3, name:"C–F 3F + G 1–3F", pct:35, order:"2027-01-10", ship:"2027-03-15", target:true,
+      note:"Measured — drawings Dec 18 (C–F 3F) & Dec 24 (G 1–3F)" },
+    { id:4, name:"4F · Penthouses", pct:25, order:"2027-01-10", ship:"2027-03-15", target:true,
+      note:"Sold types recorded · remaining penthouse types TBD — awaiting fit-out confirmation" }
   ],
   units: [
-    { b:"C", f:"1F", meas:"done",  design:"signed", batch:3 },
-    { b:"C", f:"2F", meas:"done",  design:"signed", batch:3 },
+    { b:"C", f:"1F", meas:"done",  design:"signed", batch:2 },
+    { b:"C", f:"2F", meas:"done",  design:"signed", batch:2 },
     { b:"C", f:"3F", meas:"done",  design:"none",   batch:4 },
     { b:"C", f:"4F", meas:"sold",  design:"none",   batch:5 },
     { b:"D", f:"1F", meas:"done",  design:"signed", batch:2 },
@@ -269,13 +277,13 @@ const DATA = {
     { b:"E", f:"2F", meas:"done",  design:"signed", batch:1 },
     { b:"E", f:"3F", meas:"done",  design:"none",   batch:4 },
     { b:"E", f:"4F", meas:"sold",  design:"none",   batch:5 },
-    { b:"F", f:"1F", meas:"done",  design:"signed", batch:3 },
-    { b:"F", f:"2F", meas:"done",  design:"signed", batch:3 },
+    { b:"F", f:"1F", meas:"done",  design:"signed", batch:2 },
+    { b:"F", f:"2F", meas:"done",  design:"signed", batch:2 },
     { b:"F", f:"3F", meas:"done",  design:"none",   batch:4 },
     { b:"F", f:"4F", meas:"sold",  design:"none",   batch:5 },
     { b:"G", f:"1F", meas:"done",  design:"none",   batch:4 },
     { b:"G", f:"2F", meas:"done",  design:"none",   batch:4 },
-    { b:"G", f:"3F", meas:"done",  design:"none",   batch:5 },
+    { b:"G", f:"3F", meas:"done",  design:"none",   batch:4 },
     { b:"G", f:"4F", meas:"sold",  design:"none",   batch:5 }
   ],
   designEvents: [
@@ -314,13 +322,13 @@ const DATA = {
   },
   roadmap: {
     us: [
-      "Deposits received cover the production cost of E & D",
-      "Issuing revised production drawings — D expected Nov 14, F Nov 16",
-      "F202 expedited — delivery target end of Nov (best effort)"
+      "C–F 1F–2F drawings all signed — D & F returned Nov 25, C late Nov",
+      "F202 shipped — stuffed Dec 3, sailed Dec 10, arrived Laem Chabang Dec 12",
+      "3F & 4F drawings in development — Dec 18 / 24 / 30"
     ],
     client: [
       "Settle the 3rd deposit & outstanding payments — required for shipment",
-      "Confirm drawings as provided by Sofeyia"
+      "Confirm fit-out readiness for the remaining penthouse types"
     ]
   },
   f202: {
@@ -450,7 +458,8 @@ function render(){
     const us = DATA.units.filter(x=>x.batch===b.id);
     const orderTxt = b.order ? fullDate(b.order) : "TBD";
     const shipTxt = b.ship ? fullDate(b.ship) : "TBD";
-    const tag = b.prio ? `<span class="tag tg-warn">Priority · best effort</span>`
+    const tag = b.shipped ? `<span class="tag tg-ok">Shipped · arrived Dec 12</span>`
+      : b.prio ? `<span class="tag tg-warn">Priority · best effort</span>`
       : b.target ? `<span class="tag tg-warn">Target · best effort</span>`
       : !b.ship ? `<span class="tag tg-est">TBD</span>`
       : b.ship<=DATA.meta.stop ? `<span class="tag tg-ok">Before CNY</span>`

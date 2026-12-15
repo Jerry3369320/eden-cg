@@ -254,37 +254,39 @@ const DATA = {
           lastOrderShip:"2026-11-11" },
   batches: [
     { id:6, name:"F202 · Model room", pct:0, prio:true, shipped:true, order:"2026-11-05", ship:"2026-12-03",
-      note:"Stuffed Dec 3 · vessel departed Dec 10 · arrived Laem Chabang Dec 12" },
+      note:"Shipped Dec 3" },
     { id:1, name:"E", pct:10, order:"2026-11-02", ship:"2027-01-05",
       note:"Ordered Nov 2 — in production · expected ship Jan 5" },
     { id:2, name:"C, D & F", pct:30, order:"2026-11-25", ship:"2027-01-25", target:true,
       note:"All 1F–2F drawings signed · order Nov 25 → ship Jan 25 (best effort)" },
     { id:3, name:"C–F 3F + G 1–3F", pct:35, order:"2027-01-10", ship:"2027-03-15", target:true,
       note:"Measured — drawings Dec 18 (C–F 3F) & Dec 24 (G 1–3F)" },
-    { id:4, name:"4F · Penthouses", pct:25, order:"2027-01-10", ship:"2027-03-15", target:true,
-      note:"Sold types recorded · remaining penthouse types TBD — awaiting fit-out confirmation" }
+    { id:4, name:"4F · Penthouses (sold)", pct:15, order:"2027-01-10", ship:"2027-03-15", target:true,
+      note:"Sold types confirmed · order Jan 10 → ship Mar 15 (best effort)" },
+    { id:5, name:"4F · remaining penthouses", pct:10, order:null, ship:null,
+      note:"TBD — awaiting fit-out & measurement before ordering" }
   ],
   units: [
     { b:"C", f:"1F", meas:"done",  design:"signed", batch:2 },
     { b:"C", f:"2F", meas:"done",  design:"signed", batch:2 },
-    { b:"C", f:"3F", meas:"done",  design:"none",   batch:4 },
-    { b:"C", f:"4F", meas:"sold",  design:"none",   batch:5 },
+    { b:"C", f:"3F", meas:"done",  design:"none",   batch:3 },
+    { b:"C", f:"4F", meas:"sold",  design:"none",   batch:4 },
     { b:"D", f:"1F", meas:"done",  design:"signed", batch:2 },
     { b:"D", f:"2F", meas:"done",  design:"signed", batch:2 },
-    { b:"D", f:"3F", meas:"done",  design:"none",   batch:4 },
-    { b:"D", f:"4F", meas:"sold",  design:"none",   batch:5 },
+    { b:"D", f:"3F", meas:"done",  design:"none",   batch:3 },
+    { b:"D", f:"4F", meas:"sold",  design:"none",   batch:4 },
     { b:"E", f:"1F", meas:"done",  design:"signed", batch:1 },
     { b:"E", f:"2F", meas:"done",  design:"signed", batch:1 },
-    { b:"E", f:"3F", meas:"done",  design:"none",   batch:4 },
-    { b:"E", f:"4F", meas:"sold",  design:"none",   batch:5 },
+    { b:"E", f:"3F", meas:"done",  design:"none",   batch:3 },
+    { b:"E", f:"4F", meas:"sold",  design:"none",   batch:4 },
     { b:"F", f:"1F", meas:"done",  design:"signed", batch:2 },
     { b:"F", f:"2F", meas:"done",  design:"signed", batch:2 },
-    { b:"F", f:"3F", meas:"done",  design:"none",   batch:4 },
-    { b:"F", f:"4F", meas:"sold",  design:"none",   batch:5 },
-    { b:"G", f:"1F", meas:"done",  design:"none",   batch:4 },
-    { b:"G", f:"2F", meas:"done",  design:"none",   batch:4 },
-    { b:"G", f:"3F", meas:"done",  design:"none",   batch:4 },
-    { b:"G", f:"4F", meas:"sold",  design:"none",   batch:5 }
+    { b:"F", f:"3F", meas:"done",  design:"none",   batch:3 },
+    { b:"F", f:"4F", meas:"sold",  design:"none",   batch:4 },
+    { b:"G", f:"1F", meas:"done",  design:"none",   batch:3 },
+    { b:"G", f:"2F", meas:"done",  design:"none",   batch:3 },
+    { b:"G", f:"3F", meas:"done",  design:"none",   batch:3 },
+    { b:"G", f:"4F", meas:"sold",  design:"none",   batch:4 }
   ],
   designEvents: [
     { date:"Sep 20", kind:"done",   text:"Building E drawings issued to client" },
@@ -332,19 +334,19 @@ const DATA = {
     ]
   },
   f202: {
-    title: "F202 · Model room — priority (expedited)",
+    title: "F202 · Model room — shipped",
     lines: [
-      "All F202 products are expedited.",
-      "Client request: on site by Dec 10. We are targeting delivery by end of Nov — best effort, not guaranteed.",
+      "All F202 products were expedited as requested.",
+      "Stuffed Dec 3 · vessel departed Dec 10 · arrived Laem Chabang Dec 12.",
       "Excluded: colour-tuned aluminium-frame glass doors & shelves (will ship later)."
     ],
     events: [
       { date:"Nov 04", kind:"done", text:"Priority request received — F202 to be the model room" },
-      { date:"Nov 04", kind:"done", text:"Drawings revised the same day" },
       { date:"Nov 05", kind:"done", text:"Signed confirmation received from client" },
       { date:"Nov 05", kind:"done", text:"Production started (expedited)" },
-      { date:"End Nov", kind:"est",  text:"Our delivery target — best effort, not guaranteed" },
-      { date:"Dec 10", kind:"warn",  text:"Client's on-site request" }
+      { date:"Dec 03", kind:"done", text:"Stuffed (loaded into container)" },
+      { date:"Dec 10", kind:"done", text:"Vessel departed" },
+      { date:"Dec 12", kind:"done", text:"Arrived Laem Chabang port" }
     ]
   }
 };
@@ -458,7 +460,7 @@ function render(){
     const us = DATA.units.filter(x=>x.batch===b.id);
     const orderTxt = b.order ? fullDate(b.order) : "TBD";
     const shipTxt = b.ship ? fullDate(b.ship) : "TBD";
-    const tag = b.shipped ? `<span class="tag tg-ok">Shipped · arrived Dec 12</span>`
+    const tag = b.shipped ? `<span class="tag tg-ok">Shipped · Dec 3</span>`
       : b.prio ? `<span class="tag tg-warn">Priority · best effort</span>`
       : b.target ? `<span class="tag tg-warn">Target · best effort</span>`
       : !b.ship ? `<span class="tag tg-est">TBD</span>`
